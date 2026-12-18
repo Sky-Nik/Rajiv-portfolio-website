@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajiv Ranjan Dunda — Sports Performance & Data Analyst</title>
+<meta name="description" content="Rajiv Ranjan Dunda — Melbourne-based sports performance and data analyst. Power BI, Tableau, Excel, Python. Turning match-day data into decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a0a0c; --turf:#15151a; --turf-2:#1e1e24; --line:rgba(245,245,247,.14);
+  --chalk:#f5f5f7; --mute:#8e8e99; --siren:#e10600; --amber:#ff2b1c;
+  --display:'Titillium Web',sans-serif; --body:'Titillium Web',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --purple:#b14cff; --green:#22d36b; --yellow:#ffd400; /* F1 timing colours */
+}
+/* F1 type: heavy, italic, leaning forward */
+h1,h2,h3,h4,.logo,.pt,.num,.monogram,.ticker div,.statgrid b,.board b,.fx .when,.qhead .q{font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--chalk);font:400 17px/1.6 var(--body);overflow-x:hidden}
+/* carbon fibre + red glow off the pit lane */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(55vw 40vw at 90% -10%,rgba(225,6,0,.16),transparent 60%),
+             radial-gradient(40vw 30vw at 0% 100%,rgba(225,6,0,.07),transparent 60%),
+             repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px),
+             repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 6px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+::selection{background:var(--amber);color:#fff}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+em.s{font-style:italic;color:var(--amber)}
+
+/* ===== scoreboard nav ===== */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;backdrop-filter:blur(10px);background:rgba(10,10,12,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
+.logo{font:900 1.5rem/1 var(--display);letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--siren)}
+nav ul{display:flex;list-style:none;gap:.3rem}
+nav ul a{display:block;text-decoration:none;padding:.45rem .8rem;border:1px solid transparent;border-radius:3px;transition:.2s}
+nav ul a b{color:var(--amber);font-weight:600;margin-right:.35rem}
+nav ul a:hover,nav ul a.on{border-color:var(--line);background:rgba(255,255,255,.04)}
+.clock{display:flex;align-items:center;gap:.5rem;color:var(--mute)}
+.clock i{width:8px;height:8px;border-radius:50%;background:var(--siren);box-shadow:0 0 10px var(--siren);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:860px){nav ul{display:none}}
+
+/* ===== hero ===== */
+.hero{min-height:100svh;padding-top:110px;display:grid;align-content:center}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:4rem;align-items:center}
+.eyebrow{display:inline-flex;gap:.7rem;align-items:center;color:var(--mute);margin-bottom:1.4rem}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--siren)}
+h1{font:900 clamp(4rem,10.5vw,9.5rem)/.82 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
+.lede{margin-top:2rem;max-width:34rem;font-size:1.15rem;color:#c9c9d2}
+.lede strong{color:var(--chalk);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.4rem;font:600 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--chalk);border-radius:3px;transition:.25s;cursor:pointer;background:none;color:var(--chalk)}
+.btn.primary{background:var(--siren);color:#fff;border-color:var(--siren)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -10px var(--amber)}
+
+/* staggered load */
+.rise{opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ===== player card (flip) ===== */
+.card-stage{perspective:1400px;justify-self:end;width:min(360px,100%)}
+.card{position:relative;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.2,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,var(--turf-2),var(--night) 70%);border:1px solid rgba(255,43,28,.35);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 6px rgba(10,10,12,.6),inset 0 0 0 7px rgba(255,43,28,.18)}
+.face.back{transform:rotateY(180deg);padding:1.6rem;display:flex;flex-direction:column}
+.media{position:absolute;inset:7px 7px 38%;border-radius:9px;overflow:hidden;background:
+  repeating-linear-gradient(90deg,#1a1a1f 0 28px,#121216 28px 56px)}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+/* ponytail: source photo is a round crop, so show it as a circular headshot over the turf */
+.media img{inset:auto;left:50%;top:50%;translate:-50% -50%;width:72%;height:auto;aspect-ratio:1;border-radius:50%;object-position:center;
+  border:3px solid var(--amber);box-shadow:0 0 0 6px rgba(10,10,12,.6),0 18px 40px -10px rgba(0,0,0,.8);filter:saturate(.95) contrast(1.05)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.55));pointer-events:none}
+.has-photo .monogram{display:none}
+.monogram{position:absolute;inset:0;display:grid;place-items:center;font:900 7.5rem/1 var(--display);color:rgba(245,245,247,.92);
+  text-shadow:0 0 40px rgba(255,43,28,.3)}
+.monogram small{position:absolute;bottom:.8rem;left:0;right:0;text-align:center;font:400 .62rem var(--mono);letter-spacing:.2em;color:var(--mute)}
+.has-video .monogram{display:none}
+.num{position:absolute;top:1rem;left:1rem;font:900 3.2rem/1 var(--display);color:var(--amber);z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.sound{position:absolute;top:1rem;right:1rem;z-index:3;display:none;padding:.45rem .6rem;border-radius:3px;border:1px solid var(--line);background:rgba(10,10,12,.7);color:var(--chalk)}
+.has-video .sound{display:block}
+.plate{position:absolute;left:0;right:0;bottom:0;height:38%;padding:1.1rem 1.4rem;display:flex;flex-direction:column;justify-content:center}
+.plate h3{font:900 2.1rem/.95 var(--display);text-transform:uppercase}
+.plate p{color:var(--mute);margin-top:.35rem}
+.plate .tap{margin-top:.8rem;color:var(--amber)}
+.back h3{font:900 1.6rem/1 var(--display);text-transform:uppercase;margin-bottom:1.1rem;display:flex;justify-content:space-between}
+.back h3 span{color:var(--amber)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.statgrid div{background:var(--night);padding:.85rem .8rem}
+.statgrid b{display:block;font:900 2rem/1 var(--display);color:var(--chalk)}
+.statgrid span{font:400 .62rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.back .foot{margin-top:auto;color:var(--mute);font-size:.88rem}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:3rem}.card-stage{justify-self:start}}
+
+/* ===== ticker ===== */
+.ticker{border-block:1px solid var(--line);background:var(--turf);border-left:6px solid var(--siren);overflow:hidden;white-space:nowrap;margin-top:4rem}
+.ticker div{display:inline-block;padding:.9rem 0;animation:tick 40s linear infinite;font:700 1.15rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.ticker em{color:var(--amber);font-style:normal;margin:0 1.2rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== sections ===== */
+section{padding:9rem 0 2rem}
+.qhead{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:3.2rem;border-bottom:1px solid var(--line);padding-bottom:1.4rem}
+.qhead .q{font:900 1rem/1 var(--display);background:var(--siren);color:#fff;padding:.35rem .55rem;border-radius:2px;letter-spacing:.06em}
+.qhead h2{font:900 clamp(2.6rem,6vw,5rem)/.9 var(--display);text-transform:uppercase}
+.qhead .mono{margin-left:auto;color:var(--mute)}
+@media(max-width:700px){.qhead{flex-wrap:wrap}.qhead .mono{margin-left:0;width:100%}}
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.about p{color:#c9c9d2;margin-bottom:1.1rem}
+.about p strong{color:var(--chalk)}
+.quote{font:400 clamp(1.8rem,3.2vw,2.7rem)/1.15 var(--serif);font-style:italic;color:var(--chalk);border-left:3px solid var(--amber);padding-left:1.5rem}
+.quote cite{display:block;margin-top:1.2rem;font:400 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.traits{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.traits span{border:1px solid var(--line);border-radius:100px;padding:.4rem .85rem;font-size:.85rem;color:#c9c9d2}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:2.5rem}}
+
+/* timing tower (skills) */
+.sheet{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start}
+.tower{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(10,10,12,.85);border-top:3px solid var(--siren)}
+.thead,.tr{display:grid;grid-template-columns:2.6rem 4px 3.6rem 1fr 4.6rem 5rem;align-items:center;gap:.8rem;padding:.55rem 1rem}
+.thead{color:var(--mute);font-size:.62rem;border-bottom:1px solid var(--line);background:var(--turf)}
+.tr{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.05);color:var(--chalk);font:600 .98rem var(--body);text-align:left;cursor:pointer;
+  transition:background .2s;opacity:0;transform:translateX(-24px)}
+.reveal.in .tr{animation:slot .5s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+@keyframes slot{to{opacity:1;transform:none}}
+.tr:nth-child(even){background:rgba(255,255,255,.02)}
+.tr:hover,.tr.on{background:rgba(225,6,0,.14)}
+.tr.on .tp{background:var(--siren);color:#fff}
+.tr:focus-visible{outline:2px solid var(--siren);outline-offset:-2px}
+.tp{font:700 .95rem/1 var(--mono);text-align:center;padding:.35rem 0;border-radius:3px;background:var(--chalk);color:var(--night)}
+.tbar{height:1.3rem;background:var(--siren);border-radius:2px}
+.tc{font:700 .95rem var(--mono);letter-spacing:.06em}
+.tn{color:#c9c9d2;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts{display:flex;gap:3px}
+.ts i{flex:1;height:6px;border-radius:2px}
+.p{background:var(--purple)}.g{background:var(--green)}.y{background:var(--yellow)}.x{background:#3a3a44}
+.tg{font:400 .8rem var(--mono);color:var(--mute);text-align:right}
+.tr:first-of-type .tg{color:var(--purple)}
+.tr.pit .tg{color:var(--yellow)}
+.inspector{border:1px solid var(--line);border-radius:10px;padding:1.6rem;background:linear-gradient(180deg,var(--turf),transparent);position:sticky;top:90px;min-height:320px;border-top:3px solid var(--siren)}
+.inspector .pos{color:var(--amber)}
+.inspector h3{font:900 2.4rem/1 var(--display);text-transform:uppercase;margin:.6rem 0 1rem}
+.inspector p{color:#c9c9d2}
+.secs{margin-top:1.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.secs div{height:34px;border-radius:3px;display:flex;align-items:flex-end;padding:.3rem .45rem}
+.secs span{color:var(--night);font-weight:600}
+.inspector .used{margin-top:1.3rem;color:var(--mute);font-size:.9rem}
+.bench{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:var(--mute)}
+.bench button{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--line);color:var(--chalk);background:none;border-radius:3px;padding:.4rem .7rem;cursor:pointer}
+.bench button:hover,.bench button.on{border-color:var(--siren);color:var(--amber)}
+.legend{margin-top:1rem;color:var(--mute);display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.sw{display:inline-block;width:18px;height:6px;border-radius:2px;margin-right:.45rem;vertical-align:middle}
+@media(max-width:960px){.sheet{grid-template-columns:1fr}.inspector{position:static}}
+@media(max-width:600px){.thead,.tr{grid-template-columns:2rem 3px 3rem 1fr 3.4rem;gap:.55rem;padding:.55rem .6rem}.thead span:last-child,.tg{display:none}.tn{font-size:.85rem}}
+
+.howto{color:#c9c9d2;font-size:.95rem;margin-bottom:1rem;max-width:44rem}
+.howto b{color:var(--chalk)}
+
+/* "New to F1?" guide */
+.f1help{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;display:flex;align-items:center;gap:.6rem;padding:.6rem .7rem .6rem 1rem;
+  background:rgba(10,10,12,.9);color:var(--chalk);border:1px solid var(--line);border-left:3px solid var(--siren);border-radius:100px;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.f1help b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--siren);color:#fff;font-size:.8rem}
+.f1help:hover{border-color:var(--siren);transform:translateY(-2px)}
+#f1guide{margin:auto;width:min(560px,92vw);max-height:86vh;overflow:auto;padding:1.6rem;border-radius:14px;
+  background:var(--turf);color:var(--chalk);border:1px solid var(--line);border-top:4px solid var(--siren);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#f1guide::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.gh{display:flex;justify-content:space-between;align-items:center}
+.gh h3{font:900 1.9rem/1 var(--display);text-transform:uppercase}
+.gx{background:none;border:1px solid var(--line);color:var(--chalk);width:36px;height:36px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.gi{color:var(--mute);margin:.6rem 0 1.1rem}
+#f1guide dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.9rem 1rem}
+#f1guide dt{font:700 .78rem/1.5 var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+#f1guide dt .sw{margin-right:3px}
+#f1guide dd{color:#c9c9d2;font-size:.95rem;line-height:1.5}
+#f1guide dd b{color:var(--chalk)}
+@media(max-width:500px){#f1guide dl{grid-template-columns:1fr;gap:.2rem}#f1guide dd{margin-bottom:.7rem}}
+
+/* start lights + launch */
+.lights{display:flex;align-items:center;gap:.55rem;margin-bottom:1.6rem}
+.lights i{width:22px;height:22px;border-radius:50%;background:#26262c;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.lights span{margin-left:.8rem;color:var(--mute);opacity:0;animation:fadein .4s 1.75s forwards}
+/* on one by one, all five out together at 1.75s */
+.lights i{animation:light-on .01s forwards,light-off .01s 1.75s forwards}
+.lights i:nth-child(1){animation-delay:.15s,1.75s}.lights i:nth-child(2){animation-delay:.45s,1.75s}.lights i:nth-child(3){animation-delay:.75s,1.75s}
+.lights i:nth-child(4){animation-delay:1.05s,1.75s}.lights i:nth-child(5){animation-delay:1.35s,1.75s}
+@keyframes light-on{to{background:var(--siren);box-shadow:0 0 18px var(--siren)}}
+@keyframes light-off{to{background:#26262c;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}}
+@keyframes fadein{to{opacity:1}}
+.launch{opacity:0;transform:translateX(-90px) skewX(-12deg);filter:blur(6px);animation:launch .7s cubic-bezier(.15,.8,.2,1) forwards}
+@keyframes launch{to{opacity:1;transform:none;filter:none}}
+
+/* match reports */
+/* project cards: accordion pattern from nikhilgupta.org.in, in Rajiv's colours */
+.projects{display:grid;gap:14px}
+.pc{border:1px solid var(--line);border-radius:22px;background:rgba(21,21,26,.55);transition:border-color .3s,background .3s;interpolate-size:allow-keywords}
+.pc:hover{border-color:rgba(255,43,28,.35)}
+.pc[open]{background:var(--turf);border-color:rgba(255,43,28,.45)}
+.pc summary{list-style:none;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:1.1rem;padding:1.15rem 1.4rem;cursor:pointer}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary:focus-visible{outline:2px solid var(--amber);outline-offset:-4px;border-radius:22px}
+.pn{font:400 .8rem var(--mono);color:var(--mute);width:1.6rem}
+.pi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--night);border:1px solid var(--line);transition:.3s}
+.pi svg{width:22px;height:22px;fill:none;stroke:var(--chalk);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pt{font:800 clamp(1.4rem,2.6vw,2rem)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;text-align:center;transition:.35s}
+.px{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--chalk);position:relative;transition:transform .4s,background .3s,border-color .3s}
+.px::before,.px::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.6px;background:var(--chalk);translate:-50% -50%}
+.px::after{rotate:90deg}
+.pc summary:hover .px{background:rgba(255,255,255,.06)}
+.pc[open] .px{transform:rotate(45deg);border-color:var(--amber)}
+.pc[open] .px::before,.pc[open] .px::after{background:var(--amber)}
+.pc[open] .pt{text-align:left;font-size:clamp(2rem,4.4vw,3.4rem)}
+.pc[open] .pi{width:60px;height:60px;border-color:rgba(255,43,28,.5)}
+.pc[open] .pi svg{stroke:var(--amber)}
+.pc::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .5s cubic-bezier(.2,.7,.2,1),opacity .4s,content-visibility .5s allow-discrete}
+.pc[open]::details-content{block-size:auto;opacity:1}
+.pb{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;padding:.4rem 1.6rem 1.8rem calc(1.6rem + 1.6rem + 2.2rem)}
+.pb:not(:has(.board)){grid-template-columns:1fr}
+.kick{color:var(--mute);margin-bottom:.9rem}
+.pd{color:#c9c9d2;font-size:1.08rem;max-width:44rem}
+.pl2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2rem;margin:1.4rem 0}
+.pl2 li{color:var(--chalk);font-size:.95rem}
+.pl2 li::before{content:"— ";color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips span{background:var(--night);border:1px solid var(--line);border-radius:100px;padding:.45rem .9rem;font-size:.85rem}
+.pcta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.pill{display:inline-flex;align-items:center;padding:.85rem 1.4rem;border-radius:100px;text-decoration:none;font-weight:600;border:1px solid var(--chalk);transition:.25s}
+.pill.fill{background:var(--siren);color:#fff;border-color:var(--siren)}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--amber)}
+@media(max-width:860px){
+  .pc summary{grid-template-columns:auto 1fr auto;gap:.8rem;padding:1rem}
+  .pn{display:none}.pt{text-align:left;font-size:1.25rem}
+  .pc[open] .pt{font-size:1.7rem}
+  .pb{grid-template-columns:1fr;padding:.2rem 1rem 1.4rem}
+  .pl2{grid-template-columns:1fr}
+}
+.board{border:1px solid var(--line);border-radius:8px;background:var(--turf);padding:1.5rem;align-self:start}
+.board .row{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-radius:6px;overflow:hidden}
+.board .row div{background:var(--night);padding:1.2rem}
+.board b{display:block;font:900 clamp(2.4rem,5vw,3.6rem)/1 var(--display);color:var(--amber)}
+.board span{font:400 .66rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.board .cap{margin-top:1rem;color:var(--mute);font-size:.85rem}
+.crew{display:flex;gap:6px;margin-top:1.2rem}
+.crew i{flex:1;padding:.6rem .2rem;text-align:center;font:600 .58rem var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;border:1px solid var(--line);border-radius:3px;color:var(--mute)}
+/* pareto chart */
+.pareto{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:.4rem}
+.pareto i{flex:1;background:var(--chalk);opacity:.25;border-radius:2px 2px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.pareto i.top{background:var(--amber);opacity:1}
+.paretolab{display:flex;justify-content:space-between;margin-top:.6rem;color:var(--mute)}
+
+/* fixture timeline */
+.fixture{border-top:1px solid var(--line)}
+.fx{display:grid;grid-template-columns:190px 1fr auto;gap:2rem;align-items:center;padding:1.5rem .5rem;border-bottom:1px solid var(--line);transition:background .25s}
+.fx:hover{background:rgba(255,255,255,.03)}
+.fx .when{font:700 1.3rem/1 var(--display);color:var(--amber);letter-spacing:.04em}
+.fx h4{font:700 1.5rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.fx p{color:var(--mute);font-size:.95rem;margin-top:.2rem}
+.fx .res{font:600 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:.4rem .6rem;border-radius:3px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.fx .res.live{border-color:var(--siren);color:var(--siren)}
+.fx .res.w{border-color:var(--chalk);color:var(--chalk)}
+@media(max-width:700px){.fx{grid-template-columns:1fr;gap:.6rem}}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:3rem}
+.certs div{background:var(--night);padding:1.2rem}
+.certs b{display:block;font-weight:600;margin-top:.3rem}
+.certs span{color:var(--mute)}
+
+/* contact */
+.siren{padding:10rem 0 4rem;text-align:center;position:relative}
+.siren::before{content:"";position:absolute;top:6rem;left:50%;translate:-50% 0;width:min(1200px,92vw);height:24px;opacity:.85;
+  background:conic-gradient(var(--chalk) 25%,var(--night) 0 50%,var(--chalk) 0 75%,var(--night) 0) 0 0/24px 24px}
+.siren h2{font:900 clamp(3.5rem,11vw,10rem)/.85 var(--display);text-transform:uppercase}
+.siren h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
+.siren p{max-width:36rem;margin:1.6rem auto 2.4rem;color:#c9c9d2;font-size:1.1rem}
+.siren .ctas{justify-content:center}
+.copied{color:var(--amber);margin-top:1rem;min-height:1.2em}
+footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise,.reveal,.launch,.tr,.lights span{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="logo">RRD<span>.</span></a>
+    <ul>
+      <li><a href="#about" class="mono" title="S1 = Sector 1. An F1 lap is split into 3 sectors — this site is too."><b>S1</b>About</a></li>
+      <li><a href="#skills" class="mono" title="S2 = Sector 2: his skills, shown as an F1 live-timing leaderboard"><b>S2</b>Timing</a></li>
+      <li><a href="#work" class="mono" title="S3 = Sector 3: his projects"><b>S3</b>Race reports</a></li>
+      <li><a href="#career" class="mono" title="PIT = the pit stop: where a car stops, refuels and changes tyres. Here: his education and jobs"><b>PIT</b>Career</a></li>
+      <li><a href="#contact" class="mono" title="The chequered flag ends the race. Here: get in touch"><b>🏁</b>Contact</a></li>
+    </ul>
+    <div class="clock mono"><i></i><span>Live timing ·</span><span id="clock">MEL --:--</span></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <!-- five start lights: on one by one, then out → name launches -->
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="mono">Lights out and away we go</span></div>
+      <p class="eyebrow mono rise" style="animation-delay:.1s">Sports performance &amp; data analyst · Melbourne</p>
+      <h1>
+        <span class="launch" style="display:block;animation-delay:1.75s">Rajiv</span>
+        <span class="launch out" style="display:block;animation-delay:1.85s">Ranjan</span>
+        <span class="launch" style="display:block;animation-delay:1.95s">Dunda</span>
+      </h1>
+      <p class="lede rise" style="animation-delay:2.1s">I turn <strong>race-day chaos into clear decisions</strong>. Built an AFL club's performance reporting from zero, analysed ~2M donor transactions, and bring a law graduate's eye for detail to every number.</p>
+      <div class="ctas rise" style="animation-delay:2.25s">
+        <a href="#work" class="btn primary">See race reports ↓</a>
+        <a href="assets/Rajiv-Ranjan-Dunda-Resume.pdf" class="btn" download>Download résumé</a>
+        <a href="https://www.linkedin.com/in/rajiv-ranjan-dunda-8b52711aa/" class="btn" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="card-stage rise" style="animation-delay:.5s">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Driver card — press to flip and see stats">
+        <div class="face front">
+          <div class="num">25</div>
+          <button class="sound mono" id="sound" aria-label="Unmute intro video">🔇</button>
+          <div class="media" id="media">
+            <!-- ponytail: drop assets/intro.mp4 (talking intro) and it plays here automatically; otherwise the monogram shows -->
+            <!-- ponytail: assets/profile.jpg shows here; video (if present) plays over it; neither → monogram -->
+            <img id="photo" src="assets/profile.jpg" alt="Rajiv Ranjan Dunda">
+            <video id="intro" src="assets/intro.mp4" poster="" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="monogram">RRD<small>Intro video coming soon</small></div>
+          </div>
+          <div class="plate">
+            <p class="mono" style="color:var(--amber)">Driver · Data &amp; Analytics</p>
+            <h3>Rajiv R. Dunda</h3>
+            <p>Wattle Park Animals AFC · Deakin MBA</p>
+            <p class="tap mono">↻ Tap to flip for telemetry</p>
+          </div>
+        </div>
+        <div class="face back">
+          <h3>Telemetry <span>2025/26</span></h3>
+          <div class="statgrid">
+            <div><b data-count="20" data-suffix="+">0</b><span>Matches analysed</span></div>
+            <div><b data-count="3">0</b><span>Senior teams covered</span></div>
+            <div><b data-count="6">0</b><span>Match-day crew led</span></div>
+            <div><b>1–2</b><span>Days to report</span></div>
+            <div><b data-count="2" data-suffix="M">0</b><span>Rows cleaned (capstone)</span></div>
+            <div><b>HD</b><span>BI &amp; Database</span></div>
+          </div>
+          <p class="foot">Strengths: calm under pressure · detail-obsessed · weekend-ready.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+</header>
+
+<main>
+  <!-- S1 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="qhead reveal"><span class="q">S1</span><h2>From the bar to the <em class="s">pit wall</em></h2><span class="mono">Sector 1 · About</span></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I started in <strong>law</strong> — a BA.LL.B. from Bangalore University — where I learned to read complex rules, weigh evidence and reach conclusions I could defend. Then I moved to Melbourne and fell for <strong>data</strong>.</p>
+          <p>A <strong>Master of Business Analytics at Deakin</strong> (High Distinctions in BI &amp; Database and Real World Analytics) gave me the toolkit: Power BI, Tableau, Excel modelling, Python and R.</p>
+          <p>Today I'm the <strong>performance analyst at Wattle Park Animals AFC</strong>, where I built the club's reporting from nothing. On other days you'll find me working AFL match days at the MCG, the Australian Open and the <strong>Formula 1 Australian Grand Prix</strong> — so I know exactly how fast things move when the clock is running.</p>
+          <p>Off the clock I'm a lifelong <strong>F1 obsessive</strong>. It's the sport that showed me data wins races: every lap, every pit call and every tyre choice is a decision backed by telemetry. That's the kind of analyst I want to be.</p>
+        </div>
+        <div class="reveal">
+          <blockquote class="quote">“I enjoy making complicated things simple for everyone.”<cite>— Rajiv, on why he does this</cite></blockquote>
+          <div class="traits">
+            <span>Pattern &amp; anomaly spotter</span><span>Calm under pressure</span><span>Evidence over opinion</span><span>Fast learner</span><span>Stakeholder-friendly</span><span>F1 obsessive</span><span>AFL tragic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="qhead reveal"><span class="q">S2</span><h2>Live <em class="s">timing</em></h2><span class="mono">Sector 2 · Skills · tap a row</span></div>
+      <div class="sheet reveal">
+        <div>
+          <p class="howto">In F1, the <b>timing tower</b> ranks drivers live during a race. Here it ranks Rajiv's skills: <b>P1</b> is his strongest. Each lap is split into 3 <b>sectors</b>, coloured by speed: <span style="color:var(--purple)">purple</span> = fastest, <span style="color:var(--green)">green</span> = strong, <span style="color:var(--yellow)">yellow</span> = still building.</p>
+          <div class="tower" id="tower">
+            <div class="thead mono"><span>Pos</span><span></span><span>Code</span><span>Skill</span><span>Sectors</span><span>Gap</span></div>
+          </div>
+          <div class="bench mono"><span>Reserve drivers:</span><span id="bench"></span></div>
+          <div class="legend mono"><span><i class="sw p"></i>Fastest</span><span><i class="sw g"></i>Strong</span><span><i class="sw y"></i>Building</span><span><i class="sw x"></i>In the garage</span></div>
+        </div>
+        <aside class="inspector" id="inspector" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section id="work">
+    <div class="wrap">
+      <div class="qhead reveal"><span class="q">S3</span><h2>Race <em class="s">reports</em></h2><span class="mono">Sector 3 · Projects</span></div>
+
+      <!-- ponytail: native <details name> = exclusive accordion, no JS needed to open/close -->
+      <div class="projects reveal">
+
+        <details class="pc" name="proj" open>
+          <summary><span class="pn">01</span><span class="pi"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="M12 5v14M7 12h10"/></svg></span><span class="pt">Wattle Park Animals AFC</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">01 — Performance analytics · <span style="color:var(--siren)">● Live, Nov 2025 →</span></p>
+              <p class="pd">Built the club's first performance-reporting function from scratch across all three senior teams, and became the link between raw match-day data and the coaches and committee who use it.</p>
+              <ul class="pl2"><li>20+ matches analysed</li><li>Men's seniors, reserves &amp; women's</li><li>Reports 1–2 days after full-time</li><li>Post-match verification step</li><li>Leads a 6-person data crew</li><li>Data-backed budget requests</li></ul>
+              <div class="chips"><span>Excel</span><span>RookieMe</span><span>Video tagging</span><span>KPI design</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+            <div class="board">
+              <div class="row">
+                <div><b data-count="20" data-suffix="+">0</b><span>Matches analysed</span></div>
+                <div><b data-count="3">0</b><span>Senior teams</span></div>
+                <div><b>1–2</b><span>Days to report</span></div>
+                <div><b data-count="0">0</b><span>Reports before</span></div>
+              </div>
+              <div class="crew"><i>Spotter</i><i>Spotter</i><i>Writer</i><i>Writer</i><i>Game-time</i><i>Game-time</i></div>
+              <p class="cap">The match-day data crew, from collection to report.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">02</span><span class="pi"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span class="pt">Player Rating System</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">02 — KPI framework · Sports analytics</p>
+              <p class="pd">Designed the club's KPIs and a player rating system from nothing. Every match, it names the top six players across three positions, and it keeps getting sharper with coaches' feedback.</p>
+              <ul class="pl2"><li>Top 6 players per match</li><li>3 positional groups</li><li>Built mainly in Excel</li><li>Refined with coaching staff</li><li>Feeds training &amp; game strategy</li><li>Presented to committee</li></ul>
+              <div class="chips"><span>Excel</span><span>KPI design</span><span>Stakeholder reporting</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+            <div class="board">
+              <div class="row">
+                <div><b data-count="6">0</b><span>Players rated / match</span></div>
+                <div><b data-count="3">0</b><span>Positions</span></div>
+              </div>
+              <div class="crew"><i>Backs</i><i>Mids</i><i>Forwards</i></div>
+              <p class="cap">Top-six ratings, split by line.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">03</span><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="pt">World Vision Capstone</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">03 — Donor segmentation · Deakin × World Vision, 2025</p>
+              <p class="pd">Led the data pipeline on ~2 million donor transactions (2019–2025), then built a predictive model that showed who really drives revenue, and turned that into a targeting strategy.</p>
+              <ul class="pl2"><li>~2M rows cleaned &amp; de-duplicated</li><li>Time-based split, leakage controls</li><li>Top 30% → ~85% of revenue</li><li>7–10% projected lift</li><li>~$214K per 90-day cycle</li><li>95% CI $196K–$233K, reported honestly</li></ul>
+              <div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Segmentation</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+            <div class="board">
+              <p class="mono" style="color:var(--mute);margin-bottom:.6rem">Revenue share by supporter decile (illustrative)</p>
+              <div class="pareto"></div>
+              <div class="paretolab mono"><span>Top 30% → ~85%</span><span>Bottom 70%</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">04</span><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20v-6M13 20v-9M18 20v-4"/></svg></span><span class="pt">KPI Dashboards</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">04 — Business intelligence · Deakin, 2024–25</p>
+              <p class="pd">Built Power BI and Tableau dashboards that track KPIs across sales and logistics datasets. This work earned a High Distinction in Business Intelligence &amp; Database.</p>
+              <ul class="pl2"><li>Sales &amp; logistics KPIs</li><li>Trend reporting</li><li>Data modelling</li><li>Built for non-technical readers</li></ul>
+              <div class="chips"><span>Power BI</span><span>Tableau</span><span>Data modelling</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+            <div class="board"><div class="row"><div><b>HD</b><span>BI &amp; Database</span></div><div><b>HD</b><span>Real World Analytics</span></div></div></div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">05</span><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span><span class="pt">Excel Solver Models</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">05 — Optimisation · Supply chain analytics</p>
+              <p class="pd">Built Excel Solver optimisation and simulation models to find process bottlenecks and test workflow scenarios before anyone commits to a change.</p>
+              <ul class="pl2"><li>Bottleneck detection</li><li>Scenario testing</li><li>Simulation models</li><li>Clear, defensible logic</li></ul>
+              <div class="chips"><span>Excel</span><span>Solver</span><span>Simulation</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">06</span><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span class="pt">Supply Chain &amp; ESG Research</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">06 — Research &amp; reporting · Deakin</p>
+              <p class="pd">Researched and reported on the supply chain and ESG practices of Maersk, TSMC and McDonald's, turning complex material into structured recommendations.</p>
+              <ul class="pl2"><li>Maersk</li><li>TSMC</li><li>McDonald's</li><li>Structured recommendations</li></ul>
+              <div class="chips"><span>Research</span><span>Reporting</span><span>ESG</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="pc" name="proj">
+          <summary><span class="pn">07</span><span class="pi"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg></span><span class="pt">Classification Models</span><span class="px" aria-hidden="true"></span></summary>
+          <div class="pb">
+            <div>
+              <p class="kick mono">07 — Machine learning · Python</p>
+              <p class="pd">Full data-prep pipelines (cleaning, missing values, feature scaling, encoding) feeding Python classification models, chosen for being easy to interpret rather than for complexity.</p>
+              <ul class="pl2"><li>End-to-end data prep</li><li>Feature scaling &amp; encoding</li><li>Interpretability first</li><li>Also built in R &amp; RapidMiner</li></ul>
+              <div class="chips"><span>Python</span><span>scikit-learn</span><span>R</span><span>RapidMiner</span></div>
+              <div class="pcta"><a href="#contact" class="pill fill">Ask me about it →</a></div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PIT -->
+  <section id="career">
+    <div class="wrap">
+      <div class="qhead reveal"><span class="q">PIT</span><h2>Season <em class="s">calendar</em></h2><span class="mono">Pit stop · Education &amp; experience</span></div>
+      <div class="fixture reveal">
+        <div class="fx"><span class="when">Nov 2025 →</span><div><h4>Sports Performance Analyst</h4><p>Wattle Park Animals AFC, Melbourne · freelance</p></div><span class="res live">● Live</span></div>
+        <div class="fx"><span class="when">Feb 24 – Nov 25</span><div><h4>Master of Business Analytics (SCM)</h4><p>Deakin University · High Distinctions in BI &amp; Database, Real World Analytics</p></div><span class="res w">🏁 Graduated</span></div>
+        <div class="fx"><span class="when">Oct 24 – Feb 26</span><div><h4>Residential Leader (volunteer)</h4><p>Deakin Residential Services, Burwood · community events, peer support, onboarding</p></div><span class="res w">🏁 Completed</span></div>
+        <div class="fx"><span class="when">Sep 2024 →</span><div><h4>Team Member</h4><p>Rebel Sport, Melbourne · ~$4,000/day in sales during peak season</p></div><span class="res live">● Live</span></div>
+        <div class="fx"><span class="when">2024 →</span><div><h4>Events &amp; Hospitality</h4><p>Delaware North (MCG), Levy, Atlantic Group, Meat &amp; Wine Co · AFL, Australian Open, F1, Melbourne Cup</p></div><span class="res live">● Live</span></div>
+        <div class="fx"><span class="when">2016 – 2021</span><div><h4>Bachelor of Arts &amp; Law (BA.LL.B.)</h4><p>Bangalore University, India · structured reasoning, governance &amp; compliance</p></div><span class="res w">🏁 Graduated</span></div>
+      </div>
+      <div class="certs reveal">
+        <div><span class="mono">Certified</span><b>Power BI Essentials</b><span>LinkedIn Learning, 2025</span></div>
+        <div><span class="mono">In progress</span><b>SQL Fundamentals</b><span>LinkedIn Learning &amp; Coursera</span></div>
+        <div><span class="mono">Valid to 2029</span><b>Working With Children Check</b><span>Victoria</span></div>
+        <div><span class="mono">Certified</span><b>First Aid (HLTAID011) &amp; RSA</b><span>Plus CPR</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FT -->
+  <section class="siren" id="contact">
+    <div class="wrap reveal">
+      <p class="mono" style="color:var(--siren)">🏁 Chequered flag</p>
+      <h2>Let's talk<br><span class="out">numbers.</span></h2>
+      <p>Open to analyst roles in sport, risk, membership and commercial reporting. If you've got data that needs to make sense, I'd love to hear about it.</p>
+      <div class="ctas">
+        <button class="btn primary" id="copy" data-email="rajivrd.au@gmail.com">Copy email</button>
+        <a class="btn" href="mailto:rajivrd.au@gmail.com">rajivrd.au@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/rajiv-ranjan-dunda-8b52711aa/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="copied mono" id="copied" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<!-- plain-English F1 guide: native popover, no JS -->
+<button class="f1help mono" popovertarget="f1guide">New to F1? <b>?</b></button>
+<div id="f1guide" popover>
+  <div class="gh"><h3>F1 in 30 seconds</h3><button class="gx" popovertarget="f1guide" popovertargetaction="hide" aria-label="Close guide">×</button></div>
+  <p class="gi">This site is styled like a Formula 1 race. Here's what the labels mean:</p>
+  <dl>
+    <dt>Lights out</dt><dd>Five red lights switch on, then go out together, and the race starts.</dd>
+    <dt>S1 · S2 · S3</dt><dd><b>Sectors.</b> Every F1 lap is split into three timed sectors. This site has three too: <b>S1</b> About, <b>S2</b> Skills, <b>S3</b> Projects.</dd>
+    <dt>PIT</dt><dd><b>Pit stop.</b> Where a car stops for new tyres and fuel. Here it's his career and education, the stops that got him this far.</dd>
+    <dt>🏁</dt><dd><b>Chequered flag.</b> Waved at the end of the race. Here it marks the contact section.</dd>
+    <dt>P1, P2…</dt><dd><b>Position.</b> P1 is first place. In the skills tower, P1 is his strongest skill.</dd>
+    <dt><span class="sw p"></span><span class="sw g"></span><span class="sw y"></span></dt><dd><b>Sector colours.</b> Purple = fastest of anyone, green = a strong time, yellow = slower. Here: expert, strong, still building.</dd>
+    <dt>Gap · Leader</dt><dd>How far behind the leader each driver is. The leader is P1.</dd>
+    <dt>Telemetry</dt><dd>Live data sent from the car to the team. Flip his driver card to see his numbers.</dd>
+  </dl>
+</div>
+
+<footer>
+  <div class="wrap mono"><span>© <span id="yr"></span> Rajiv Ranjan Dunda · Melbourne, VIC</span><a href="#top">Back to the grid ↑</a></div>
+</footer>
+
+<script>
+// Melbourne clock
+const clk=document.getElementById('clock');
+const tickClock=()=>clk.textContent='MEL '+new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Melbourne',hour:'2-digit',minute:'2-digit',hour12:false});
+tickClock();setInterval(tickClock,30000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ticker (duplicated for a seamless loop)
+const t='Wattle Park Animals AFC|20+ matches analysed|3 senior teams|Reports in 1–2 days|Master of Business Analytics · Deakin|High Distinctions|~2M transactions cleaned|Top 30% → 85% of revenue|Power BI · Tableau · Excel · Python|Australian Grand Prix crew · MCG · AO';
+document.getElementById('ticker').innerHTML=(t.split('|').map(s=>s+'<em>✦</em>').join('')).repeat(2);
+
+// player card flip
+const card=document.getElementById('card');
+const flip=e=>{if(e.target.closest('#sound'))return;card.classList.toggle('flipped')};
+card.addEventListener('click',flip);
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(e)}});
+
+// intro video: show it only if assets/intro.mp4 actually loads
+const vid=document.getElementById('intro'),media=document.getElementById('media'),snd=document.getElementById('sound');
+const photo=document.getElementById('photo');
+const photoOk=()=>card.classList.add('has-photo');
+photo.complete&&photo.naturalWidth?photoOk():photo.addEventListener('load',photoOk);
+photo.addEventListener('error',()=>photo.remove());
+vid.addEventListener('loadeddata',()=>card.classList.add('has-video'));
+vid.addEventListener('error',()=>vid.remove());
+snd.addEventListener('click',()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?'🔇':'🔊';snd.setAttribute('aria-label',vid.muted?'Unmute intro video':'Mute intro video')});
+
+// timing tower: [3-letter code, skill, pace 1-5, detail, where used] — order = running order
+const team=[
+ ['XLS','Excel (advanced)',5,'Solver optimisation, simulation models, and the full KPI + player-rating system at the club.','Wattle Park AFC · Deakin Solver models'],
+ ['REP','Stakeholder reporting',5,'Clear written commentary and presentations to coaches, committees and leadership.','Wattle Park committee reports'],
+ ['PAT','Pattern & anomaly detection',5,'Spotting trends, outliers and concentration in large datasets — the core of risk analysis.','Capstone segmentation · match data'],
+ ['VAL','Validation & verification',5,'Quality checks and a post-match verification step that reduced recording errors.','Wattle Park match-day workflow'],
+ ['CLN','Data cleaning',5,'ID standardisation, mixed-format dates, missing values and zero-inflation handling.','World Vision capstone'],
+ ['PBI','Power BI',4,'Interactive dashboards and KPI tracking that people actually open. Certified in Power BI Essentials (2025).','Deakin sales & logistics dashboards'],
+ ['PYT','Python · pandas · scikit-learn',4,'End-to-end pipelines and interpretable classification and predictive models.','World Vision capstone (~2M rows)'],
+ ['TAB','Tableau',4,'Visual storytelling for trend and KPI reporting, built for non-technical audiences.','Deakin coursework dashboards'],
+ ['DDP','De-duplication',4,'Timestamp-plus-amount checks to strip duplicates without losing real records.','World Vision capstone'],
+ ['RLN','R',3,'Statistical analysis and modelling across coursework.','Deakin Real World Analytics'],
+ ['VID','Video & opposition tagging',3,'Tagging post-game and opposition footage to analyse positioning and tactics.','Wattle Park AFC'],
+ ['SQL','SQL',2,'Foundational and actively developing — SQL Fundamentals in progress via LinkedIn Learning and Coursera.','Currently in training'],
+];
+const bench=[['RMN','RapidMiner',3,'Visual machine-learning workflows used in coursework.','Deakin'],['RKM','RookieMe app',4,'Player game-time tracking on match day.','Wattle Park AFC'],['OFF','Microsoft Office Suite',5,'Word, PowerPoint and Outlook for reporting and comms.','Everywhere']];
+const sectors=p=>p>=5?'ppg':p==4?'ggy':p==3?'gyy':'yyx';
+const paceTxt=p=>p>=5?'Fastest — purple sectors':p==4?'Strong — green sectors':p==3?'Building pace':'In the garage — learning';
+const tower=document.getElementById('tower'),ins=document.getElementById('inspector'),benchEl=document.getElementById('bench');
+const show=(pos,code,title,pace,detail,used,el)=>{
+  document.querySelectorAll('.tr.on,.bench button.on').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  ins.innerHTML=`<span class="pos mono">${pos} · ${code}</span><h3>${title}</h3><p>${detail}</p>
+  <div class="secs">${[...sectors(pace)].map((s,i)=>`<div class="${s}"><span class="mono">S${i+1}</span></div>`).join('')}</div>
+  <p class="mono" style="color:var(--mute);margin-top:.6rem">Pace · ${paceTxt(pace)}</p>
+  <p class="used">Raced at: <span style="color:var(--chalk)">${used}</span></p>`;
+};
+team.forEach(([code,title,pace,detail,used],i)=>{
+  const b=document.createElement('button');b.className='tr'+(pace<=2?' pit':'');b.style.setProperty('--d',i*60+'ms');
+  const gap=i===0?'Leader':pace<=2?'PIT':'+'+(i*0.287+(5-pace)*0.41).toFixed(3);
+  b.innerHTML=`<span class="tp">${i+1}</span><span class="tbar"></span><span class="tc">${code}</span><span class="tn">${title}</span><span class="ts">${[...sectors(pace)].map(s=>`<i class="${s}"></i>`).join('')}</span><span class="tg">${gap}</span>`;
+  b.setAttribute('aria-label',`P${i+1}, ${title}`);
+  b.onclick=()=>show('P'+(i+1),code,title,pace,detail,used,b);b.onmouseenter=b.onclick;tower.appendChild(b);
+});
+bench.forEach(([code,title,pace,detail,used])=>{const b=document.createElement('button');b.textContent=title.split(' ')[0];b.onclick=()=>show('Reserve',code,title,pace,detail,used,b);benchEl.appendChild(b)});
+tower.querySelector('.tr').click();
+
+// pareto bars (illustrative shape: top 3 deciles ≈ 85%)
+const shares=[38,27,20,5,3.5,2.5,1.6,1.2,.7,.5];
+document.querySelectorAll('.pareto').forEach(p=>p.innerHTML=shares.map((s,i)=>`<i class="${i<3?'top':''}" data-h="${s/38*100}"></i>`).join(''));
+
+// scroll reveal + count-ups + bars
+const count=el=>{const end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';let t0;
+  const step=ts=>{t0??=ts;const p=Math.min((ts-t0)/1400,1);el.textContent=pre+Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+// play numbers/bars in an element; closed project cards wait until they're opened
+const play=el=>{el.querySelectorAll('[data-count]').forEach(n=>{if(!n.closest('details:not([open])'))count(n)});
+  el.querySelectorAll('.pareto i').forEach(b=>{if(!b.closest('details:not([open])'))b.style.height=b.dataset.h+'%'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');play(el);io.unobserve(el)}),{threshold:.18});
+document.querySelectorAll('.pc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){d.querySelectorAll('.pareto i').forEach(b=>b.style.height=0);requestAnimationFrame(()=>play(d))}}));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// hero card stats count when flipped the first time
+card.addEventListener('click',()=>card.querySelectorAll('[data-count]:not(.done)').forEach(el=>{el.classList.add('done');count(el)}));
+
+// active nav quarter
+const links=[...document.querySelectorAll('nav ul a')];
+const navio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navio.observe(s));
+
+// copy email
+document.getElementById('copy').onclick=async e=>{const m=e.target.dataset.email,o=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(m);o.textContent='Copied — '+m}catch{o.textContent=m}};
+</script>
+</body>
+</html>
