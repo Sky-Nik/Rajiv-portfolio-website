@@ -297,6 +297,11 @@ section{padding:9rem 0 2rem}
   background:conic-gradient(var(--chalk) 25%,var(--night) 0 50%,var(--chalk) 0 75%,var(--night) 0) 0 0/24px 24px}
 .siren h2{font:900 clamp(3.5rem,11vw,10rem)/.85 var(--display);text-transform:uppercase}
 .siren h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
+.oc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.oc{background:var(--turf);border:1px solid var(--line);border-top:3px solid var(--siren);border-radius:8px;padding:1.6rem}
+.oc .mono{color:var(--siren);font-size:.75rem}
+.oc h3{font-size:1.6rem;margin:.5rem 0 .5rem}
+.oc p{color:#c9c9d2;margin:0}
 .siren p{max-width:36rem;margin:1.6rem auto 2.4rem;color:#c9c9d2;font-size:1.1rem}
 .siren .ctas{justify-content:center}
 .copied{color:var(--amber);margin-top:1rem;min-height:1.2em}
@@ -570,6 +575,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     </div>
   </section>
 
+  <section id="offclock">
+    <div class="wrap">
+      <div class="qhead reveal"><span class="q">OFF</span><h2>Off the <em class="s">clock</em></h2><span class="mono">Cool-down lap · Life after work</span></div>
+      <div class="oc-grid reveal">
+        <div class="oc"><span class="mono">01 · Race weekends</span><h3>Formula 1</h3><p>He catches every Grand Prix he can. He has also worked Formula 1 events in Melbourne, so he has seen a race weekend from the inside.</p></div>
+        <div class="oc"><span class="mono">02 · Footy season</span><h3>AFL</h3><p>Winter weekends belong to the footy. Between match days at the MCG and analysing games for Wattle Park, he sees the game from the stands and from the spreadsheet.</p></div>
+        <div class="oc"><span class="mono">03 · Training</span><h3>Gym &amp; fitness</h3><p>Regular sessions keep him sharp. Same approach as his analysis: track it, improve it, repeat.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FT -->
   <section class="siren" id="contact">
     <div class="wrap reveal">
@@ -595,6 +611,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
     <dt>Lights out</dt><dd>Five red lights switch on, then go out together, and the race starts.</dd>
     <dt>S1 · S2 · S3</dt><dd><b>Sectors.</b> Every F1 lap is split into three timed sectors. This site has three too: <b>S1</b> About, <b>S2</b> Skills, <b>S3</b> Projects.</dd>
     <dt>PIT</dt><dd><b>Pit stop.</b> Where a car stops for new tyres and fuel. Here it's his career and education, the stops that got him this far.</dd>
+    <dt>Cool-down</dt><dd><b>Cool-down lap.</b> The slow lap drivers take after the race. Here it's what he does after work.</dd>
     <dt>🏁</dt><dd><b>Chequered flag.</b> Waved at the end of the race. Here it marks the contact section.</dd>
     <dt>P1, P2…</dt><dd><b>Position.</b> P1 is first place. In the skills tower, P1 is his strongest skill.</dd>
     <dt><span class="sw p"></span><span class="sw g"></span><span class="sw y"></span></dt><dd><b>Sector colours.</b> Purple = fastest of anyone, green = a strong time, yellow = slower. Here: expert, strong, still building.</dd>
